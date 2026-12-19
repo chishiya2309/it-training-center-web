@@ -1,0 +1,183 @@
+{
+  "info": {
+    "name": "IT Training Center API (MongoDB + CRUD)",
+    "description": "Bộ kiểm thử Postman cho 5 API chuẩn đề bài + 3 API quản trị (POST/PUT/DELETE) trên MongoDB. Chuyển biến {{baseUrl}} sang URL Render sau khi triển khai.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (GET /health)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "2. Lấy thông tin trung tâm (GET /api/center)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/center",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "center"]
+        }
+      }
+    },
+    {
+      "name": "3a. Danh sách tất cả khóa học (GET /api/courses)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"]
+        }
+      }
+    },
+    {
+      "name": "3b. Lọc khóa học đang mở (GET /api/courses?status=true)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [{ "key": "status", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "4a. Xem chi tiết khóa học tồn tại (GET /api/courses/1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "1"]
+        }
+      }
+    },
+    {
+      "name": "4b. Chi tiết khóa học không tồn tại - 404 (GET /api/courses/999)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "999"]
+        }
+      }
+    },
+    {
+      "name": "4c. Chi tiết khóa học ID sai định dạng - 400 (GET /api/courses/abc)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/abc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "abc"]
+        }
+      }
+    },
+    {
+      "name": "5a. Tìm kiếm khóa học React (GET /api/courses/search?name=React)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=React",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "React" }]
+        }
+      }
+    },
+    {
+      "name": "5b. Tìm kiếm không dấu & ký tự đặc biệt (GET /api/courses/search?name=C++)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=C%2B%2B",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "C++" }]
+        }
+      }
+    },
+    {
+      "name": "5c. Tìm kiếm thiếu tham số name - 400 (GET /api/courses/search)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"]
+        }
+      }
+    },
+    {
+      "name": "6. Thêm khóa học mới (POST /api/courses)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Lập trình TypeScript & Next.js\",\n  \"duration\": 45,\n  \"tuition\": 4800000,\n  \"description\": \"Xây dựng ứng dụng web hiện đại với TypeScript và Next.js App Router.\",\n  \"status\": true,\n  \"category\": \"Frontend\",\n  \"level\": \"Trung cấp\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"]
+        }
+      }
+    },
+    {
+      "name": "7. Cập nhật khóa học (PUT /api/courses/10)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tuition\": 5000000,\n  \"status\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "10"]
+        }
+      }
+    },
+    {
+      "name": "8. Xóa khóa học (DELETE /api/courses/10)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "10"]
+        }
+      }
+    }
+  ]
+}
